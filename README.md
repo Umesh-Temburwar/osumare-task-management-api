@@ -1,51 +1,126 @@
-# Osumare Task Management API
+# Task Management API
 
-A lightweight, modular RESTful Task Management API built with **Node.js**, **Express.js**, **Zod**, and **in-memory storage** for the Osumare Marketing Solutions Backend Developer assignment.
+This project is a REST API for managing tasks using Node.js and Express.js. It was developed for the Backend Developer assignment at Osumare Marketing Solutions.
+
+The API supports creating, reading, updating, and deleting tasks. All task data is stored in a JavaScript array without using a database.
+
+## Technologies Used
+
+- Node.js
+- Express.js
+- JavaScript
+- Zod
+- JSON Web Token (JWT)
+- Vitest and Supertest
+- Postman
 
 ## Features
-- Full CRUD for tasks (`GET /tasks`, `GET /tasks/:id`, `POST /tasks`, `PUT /tasks/:id`, `DELETE /tasks/:id`)
-- Health check endpoint (`GET /health`)
-- Strict input validation with **Zod** (rejects missing/empty fields, invalid enums, invalid UUIDs, unknown/protected fields)
-- Centralized error handling & consistent JSON responses
-- **Bonus:** Filtering (`status`, `priority`), case-insensitive searching (`search`), non-mutating sorting (`sortBy`, `order`), and pagination (`page`, `limit`)
-- **Bonus:** Demonstration JWT authentication (`POST /auth/login`) with `admin` and `viewer` roles
-- Automated test suite with **Vitest** and **Supertest**
 
-## Tech Stack
-- Node.js (ES Modules), Express.js 5, Zod, `jsonwebtoken`, `dotenv`
-- Vitest, Supertest, Nodemon
+- Create, view, update, and delete tasks
+- Validate task title and description
+- Handle invalid requests and errors
+- Filter tasks by status and priority
+- Search tasks by title and description
+- Sort tasks and support pagination
+- JWT authentication with admin and viewer roles
+- Automated API testing
 
-## Getting Started
+## Installation and Setup
+
+Make sure Node.js and npm are installed on your system.
+
+Install the dependencies:
+
 ```bash
 npm install
+```
+
+Create a `.env` file using `.env.example` as a reference.
+
+For Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+For Linux or macOS:
+
+```bash
 cp .env.example .env
+```
+
+Configure the required environment variables and start the server:
+
+```bash
 npm run dev
 ```
 
-### Commands
-- `npm run dev` — Start development server with Nodemon
-- `npm start` — Start production server
-- `npm test` — Run Vitest + Supertest suite
-- `npm run test:coverage` — Run tests with coverage report
+The server runs at:
+
+```text
+http://localhost:3000
+```
 
 ## API Endpoints
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Public | Server health check |
-| `POST` | `/auth/login` | Public | Obtain JWT token |
-| `GET` | `/tasks` | Public | List tasks (filter, search, sort, paginate) |
-| `GET` | `/tasks/:id` | Public | Get single task by UUID |
-| `POST` | `/tasks` | `admin` | Create a new task |
-| `PUT` | `/tasks/:id` | `admin` | Replace an existing task |
-| `DELETE` | `/tasks/:id` | `admin` | Delete a task |
 
-## Known Limitations
-- **In-memory storage:** All tasks are stored in a JavaScript array (`src/data/tasks.js`). Data is lost when the server restarts.
-- **Demo Auth:** Authentication uses environment-configured demo credentials without a user database.
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /health | Check server status |
+| GET | /tasks | Get all tasks |
+| GET | /tasks/:id | Get a task by ID |
+| POST | /tasks | Create a task |
+| PUT | /tasks/:id | Update a task |
+| DELETE | /tasks/:id | Delete a task |
+| POST | /auth/login | Get an authentication token |
+
+Creating, updating, and deleting tasks requires an admin JWT token. Read operations are publicly accessible.
+
+## Sample Task Request
+
+POST /tasks
+
+```json
+{
+  "title": "Complete assignment",
+  "description": "Build and test the REST API",
+  "status": "pending",
+  "priority": "high"
+}
+```
+
+Include a valid admin token in the Authorization header.
+
+## Testing
+
+Run the automated tests:
+
+```bash
+npm test
+```
+
+To generate a coverage report:
+
+```bash
+npm run test:coverage
+```
+
+The API can also be tested using the Postman collection included in the project.
+
+## Data Storage
+
+Tasks are stored in an in-memory JavaScript array. Since no database is used, all task data is cleared when the server restarts.
+
+Authentication uses demonstration credentials configured through environment variables.
 
 ## Documentation
+
 - [API Documentation](docs/API_DOCUMENTATION.md)
-- [Project & Algorithm Report](docs/PROJECT_REPORT.md)
+- [Project Report](docs/PROJECT_REPORT.md)
 - [Test Report](docs/TEST_REPORT.md)
-- [Interview Preparation](docs/INTERVIEW_PREPARATION.md)
 - [Postman Collection](postman/Task-API.postman_collection.json)
+
+## Author
+
+Umesh Temburwar
+
+B.Tech Computer Science and Engineering, 2026
